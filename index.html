@@ -3,93 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080a0d">
 <title>JARVIS AI</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080a0d;color:#eee;
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- min-height:100vh;display:flex;flex-direction:column;
+  margin:0;background:#05080d;color:#e8edf5;
+  font-family:Arial, sans-serif;min-height:100vh;
+  display:flex;justify-content:center;
 }
-header{text-align:center;padding:24px 12px 8px}
-h1{color:#d9a441;letter-spacing:7px;margin:8px 0}
-.status{color:#a7a7a7;font-size:12px;letter-spacing:2px}
+.app{width:100%;max-width:900px;padding:22px}
+header{text-align:center;padding:18px 0}
+h1{color:#e8b94f;letter-spacing:7px;font-size:30px;margin:10px}
+.status{color:#8e9aaa;font-size:12px;letter-spacing:2px}
+.reactor-wrap{display:flex;justify-content:center;margin:20px auto}
 .reactor{
- width:145px;height:145px;border:3px solid #d6a13d;
- border-radius:50%;margin:24px auto;
+ width:145px;height:145px;border-radius:50%;
+ border:3px solid #dca83e;
+ box-shadow:0 0 15px #dca83e, inset 0 0 22px #dca83e;
  display:flex;align-items:center;justify-content:center;
- box-shadow:0 0 18px #bd842b, inset 0 0 20px #bd842b;
  animation:pulse 3s infinite;
 }
-.core{
- width:65px;height:65px;border-radius:50%;
- background:radial-gradient(circle,#fff4c4,#d99b32,#6c4310);
- box-shadow:0 0 28px #e6a52e;
+.reactor-inner{
+ width:75px;height:75px;border-radius:50%;
+ border:3px solid #ffe2a0;
+ background:radial-gradient(circle,#fff3bd,#d99b2b 45%,#3b2510 75%);
+ box-shadow:0 0 25px #e6ac37;
 }
 @keyframes pulse{
- 50%{box-shadow:0 0 35px #e1a735,inset 0 0 28px #bd842b}
+ 50%{box-shadow:0 0 35px #e8b94f,inset 0 0 35px #e8b94f}
 }
-main{
- width:100%;max-width:720px;margin:auto;padding:12px;
- flex:1;display:flex;flex-direction:column;
+.panel{
+ background:#0c121c;border:1px solid #263344;
+ border-radius:15px;padding:16px;margin-top:16px;
 }
 #chat{
- flex:1;min-height:220px;max-height:48vh;
- overflow-y:auto;padding:10px;
+ height:330px;overflow-y:auto;display:flex;
+ flex-direction:column;gap:12px;
 }
-.msg{
- padding:13px 15px;margin:10px 0;border-radius:13px;
- line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;
-}
-.user{background:#242424;border:1px solid #555;margin-left:35px}
-.jarvis{background:#17140e;border:1px solid #9b702a;margin-right:20px}
-.controls{display:flex;gap:9px;margin:10px 0}
+.msg{padding:12px 15px;border-radius:12px;max-width:88%;line-height:1.5;white-space:pre-wrap}
+.user{align-self:flex-end;background:#26364b}
+.jarvis{align-self:flex-start;background:#172333;border:1px solid #8e6828}
+.input-row{display:flex;gap:8px;margin-top:12px}
 input{
- flex:1;min-width:0;background:#17191d;color:white;
- border:1px solid #9d742f;border-radius:12px;
- padding:15px;font-size:16px;outline:none;
+ flex:1;min-width:0;background:#080e17;color:white;
+ border:1px solid #39485b;border-radius:10px;
+ padding:14px;font-size:16px;
 }
-button{
- background:#b9852d;color:#080808;border:0;
- border-radius:12px;padding:13px 16px;
- font-weight:bold;font-size:15px;cursor:pointer;
+button,select{
+ background:#b98527;color:#080b10;border:0;
+ border-radius:9px;padding:12px 15px;
+ font-weight:bold;cursor:pointer;
 }
-button:disabled{opacity:.5}
-.secondary{background:#24272b;color:#e5b34d;border:1px solid #8e682c}
-.footer{text-align:center;color:#777;font-size:11px;padding:12px}
+button.secondary{background:#26364b;color:white}
+button:disabled{opacity:.5;cursor:wait}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.controls label{font-size:13px;color:#c0c9d5}
+select{max-width:100%;background:#172333;color:white;border:1px solid #526176}
+input[type=range]{width:115px;padding:0}
+.small{font-size:12px;color:#8492a5;margin-top:12px}
+#thinking{color:#e8b94f;font-size:13px;display:none;margin-top:10px}
+@media(max-width:550px){
+ .app{padding:12px}
+ #chat{height:42vh}
+ .input-row{flex-wrap:wrap}
+ .input-row input{width:100%;flex-basis:100%}
+ .reactor{width:120px;height:120px}
+}
 </style>
 </head>
-
 <body>
+<div class="app">
 <header>
- <div class="status">PERSONAL AI SYSTEM</div>
  <h1>J.A.R.V.I.S.</h1>
- <div class="status" id="status">SYSTEM ONLINE</div>
- <div class="reactor"><div class="core"></div></div>
+ <div class="status" id="status">SYSTEM ONLINE · BEREIT</div>
 </header>
 
-<main>
+<div class="reactor-wrap">
+ <div class="reactor"><div class="reactor-inner"></div></div>
+</div>
+
+<div class="panel">
  <div id="chat">
-  <div class="msg jarvis">
-   Guten Tag, Sir. Alle Systeme sind online und einsatzbereit.
-   Wie kann ich Ihnen behilflich sein?
-  </div>
+  <div class="msg jarvis">Guten Tag, Sir. Alle Systeme sind einsatzbereit. Wie kann ich Ihnen helfen?</div>
  </div>
-
- <div class="controls">
-  <input id="message" placeholder="Nachricht an JARVIS..." autocomplete="off">
+ <div id="thinking">JARVIS verarbeitet Ihre Anfrage ...</div>
+ <div class="input-row">
+  <input id="message" placeholder="Nachricht an JARVIS ..." autocomplete="off">
   <button id="send">Senden</button>
+  <button id="mic" class="secondary" title="Spracheingabe">🎙</button>
  </div>
+ <div class="small" id="micStatus">Mikrofon bereit</div>
+</div>
 
+<div class="panel">
  <div class="controls">
-  <button class="secondary" id="mic">🎙 Mikrofon</button>
-  <button class="secondary" id="voice">🔊 Stimme: AN</button>
+  <label><input id="voiceEnabled" type="checkbox" checked> Antworten vorlesen</label>
+  <button id="stopVoice" class="secondary">Stimme stoppen</button>
  </div>
-</main>
-
-<div class="footer">JARVIS AI · SECURE CONNECTION</div>
+ <div class="controls" style="margin-top:14px">
+  <label for="voiceSelect">Stimme:</label>
+  <select id="voiceSelect"><option value="">Automatische deutsche Stimme</option></select>
+ </div>
+ <div class="controls" style="margin-top:14px">
+  <label for="speed">Sprechtempo:</label>
+  <input id="speed" type="range" min="0.85" max="1.5" step="0.05" value="1.13">
+  <span id="speedValue">1.13</span>
+ </div>
+ <div class="small">Das Gedächtnis und der Gesprächsverlauf werden über deinen bestehenden JARVIS-Worker verwaltet.</div>
+</div>
+</div>
 
 <script>
 const API_URL = "https://jarvis-brain.cagrialbostan63.workers.dev";
@@ -98,14 +120,19 @@ const chat = document.getElementById("chat");
 const input = document.getElementById("message");
 const sendButton = document.getElementById("send");
 const micButton = document.getElementById("mic");
-const voiceButton = document.getElementById("voice");
 const statusText = document.getElementById("status");
+const thinking = document.getElementById("thinking");
+const micStatus = document.getElementById("micStatus");
+const voiceEnabled = document.getElementById("voiceEnabled");
+const voiceSelect = document.getElementById("voiceSelect");
+const speed = document.getElementById("speed");
+const speedValue = document.getElementById("speedValue");
 
-let voiceEnabled = true;
-let selectedVoice = null;
 let recognition = null;
+let busy = false;
+let voices = [];
 
-function addMessage(text, type) {
+function addMessage(text, type){
  const div = document.createElement("div");
  div.className = "msg " + type;
  div.textContent = text;
@@ -113,140 +140,142 @@ function addMessage(text, type) {
  chat.scrollTop = chat.scrollHeight;
 }
 
-function chooseGermanVoice() {
- const voices = window.speechSynthesis?.getVoices() || [];
- const german = voices.filter(v => v.lang.toLowerCase().startsWith("de"));
-
- if (!german.length) return null;
-
- // Bevorzuge eine verfügbare deutsche Männerstimme.
- const male = german.find(v =>
-  /male|markus|stefan|hans|daniel|thomas|martin/i.test(v.name)
- );
-
- return male || german.find(v => v.default) || german[0];
-}
-
-function speak(text) {
- if (!voiceEnabled || !("speechSynthesis" in window)) return;
-
- window.speechSynthesis.cancel();
-
- const cleanText = text
-  .replace(/[*#`_]/g, "")
-  .replace(/https?:\/\/\S+/g, "Link");
-
- const utterance = new SpeechSynthesisUtterance(cleanText);
- utterance.lang = "de-DE";
- utterance.rate = 1.13;
- utterance.pitch = 0.94;
- utterance.volume = 1;
-
- selectedVoice = chooseGermanVoice();
- if (selectedVoice) utterance.voice = selectedVoice;
-
- window.speechSynthesis.speak(utterance);
-}
-
-if ("speechSynthesis" in window) {
- window.speechSynthesis.onvoiceschanged = () => {
-  selectedVoice = chooseGermanVoice();
- };
-}
-
-voiceButton.onclick = () => {
- voiceEnabled = !voiceEnabled;
- voiceButton.textContent = voiceEnabled
-  ? "🔊 Stimme: AN"
-  : "🔇 Stimme: AUS";
-
- if (!voiceEnabled && "speechSynthesis" in window) {
-  window.speechSynthesis.cancel();
+function loadVoices(){
+ voices = speechSynthesis.getVoices();
+ const previous = voiceSelect.value;
+ voiceSelect.innerHTML = '<option value="">Automatische deutsche Stimme</option>';
+ voices.forEach((voice,index)=>{
+  if(voice.lang && voice.lang.toLowerCase().startsWith("de")){
+   const option = document.createElement("option");
+   option.value = String(index);
+   option.textContent = voice.name + " (" + voice.lang + ")";
+   voiceSelect.appendChild(option);
+  }
+ });
+ if(previous && [...voiceSelect.options].some(o=>o.value===previous)){
+  voiceSelect.value=previous;
  }
-};
+}
+if("speechSynthesis" in window){
+ loadVoices();
+ speechSynthesis.onvoiceschanged=loadVoices;
+}
 
-async function sendMessage() {
- const message = input.value.trim();
- if (!message || sendButton.disabled) return;
+function speak(text){
+ if(!voiceEnabled.checked || !("speechSynthesis" in window)) return;
+ speechSynthesis.cancel();
 
- addMessage(message, "user");
+ const utterance = new SpeechSynthesisUtterance(text);
+ utterance.lang = "de-DE";
+ utterance.rate = Number(speed.value);
+ utterance.pitch = 0.94;
+
+ const selected = voiceSelect.value;
+ if(selected !== "" && voices[Number(selected)]){
+  utterance.voice = voices[Number(selected)];
+ }else{
+  const german = voices.find(v=>v.lang && v.lang.toLowerCase()==="de-de")
+   || voices.find(v=>v.lang && v.lang.toLowerCase().startsWith("de"));
+  if(german) utterance.voice = german;
+ }
+
+ speechSynthesis.speak(utterance);
+}
+
+async function sendMessage(text){
+ const message = (text || input.value).trim();
+ if(!message || busy) return;
+
  input.value = "";
+ addMessage(message,"user");
+ busy = true;
  sendButton.disabled = true;
- statusText.textContent = "JARVIS DENKT...";
+ thinking.style.display = "block";
+ statusText.textContent = "JARVIS VERARBEITET ...";
 
- try {
-  const response = await fetch(API_URL, {
-   method: "POST",
-   headers: {"Content-Type":"application/json"},
-   body: JSON.stringify({message})
+ try{
+  const response = await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message})
   });
 
   const data = await response.json();
+  if(!response.ok) throw new Error(data.error || "Serverfehler");
+  if(!data.reply) throw new Error("Keine Antwort vom JARVIS-Server erhalten.");
 
-  if (!response.ok) {
-   throw new Error(data.error || "Verbindung fehlgeschlagen");
-  }
-
-  const answer = data.reply || data.response || data.text || data.message;
-
-  if (!answer) throw new Error("Keine Antwort erhalten.");
-
-  addMessage(answer, "jarvis");
-  speak(answer);
-  statusText.textContent = "SYSTEM ONLINE";
-
- } catch(error) {
-  addMessage("Verbindungsfehler: " + error.message, "jarvis");
+  addMessage(data.reply,"jarvis");
+  speak(data.reply);
+  statusText.textContent = "SYSTEM ONLINE · BEREIT";
+ }catch(error){
+  const errorText = "Entschuldigung, Sir. Es gab ein Verbindungsproblem: " + error.message;
+  addMessage(errorText,"jarvis");
   statusText.textContent = "VERBINDUNG PRÜFEN";
- } finally {
+ }finally{
+  busy = false;
   sendButton.disabled = false;
+  thinking.style.display = "none";
   input.focus();
  }
 }
 
-sendButton.onclick = sendMessage;
-
-input.addEventListener("keydown", event => {
- if (event.key === "Enter") sendMessage();
+sendButton.addEventListener("click",()=>sendMessage());
+input.addEventListener("keydown",event=>{
+ if(event.key==="Enter") sendMessage();
 });
 
-// Spracheingabe
-const SpeechRecognition =
- window.SpeechRecognition || window.webkitSpeechRecognition;
+speed.addEventListener("input",()=>{
+ speedValue.textContent=Number(speed.value).toFixed(2);
+});
 
-if (SpeechRecognition) {
+document.getElementById("stopVoice").addEventListener("click",()=>{
+ if("speechSynthesis" in window) speechSynthesis.cancel();
+});
+
+if("webkitSpeechRecognition" in window || "SpeechRecognition" in window){
+ const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
  recognition = new SpeechRecognition();
  recognition.lang = "de-DE";
  recognition.continuous = false;
  recognition.interimResults = false;
 
- recognition.onresult = event => {
-  input.value = event.results[0][0].transcript;
-  sendMessage();
+ recognition.onstart=()=>{
+  micStatus.textContent="Ich höre zu ...";
+  micButton.textContent="🔴";
+  statusText.textContent="SPRACHEINGABE AKTIV";
  };
 
- recognition.onerror = () => {
-  statusText.textContent = "MIKROFON NICHT VERFÜGBAR";
+ recognition.onresult=event=>{
+  const spokenText = event.results[0][0].transcript;
+  micStatus.textContent="Erkannt: " + spokenText;
+  sendMessage(spokenText);
  };
 
- recognition.onend = () => {
-  micButton.textContent = "🎙 Mikrofon";
+ recognition.onerror=event=>{
+  micStatus.textContent="Mikrofonfehler: " + event.error;
+  micButton.textContent="🎙";
+  statusText.textContent="SYSTEM ONLINE · BEREIT";
  };
+
+ recognition.onend=()=>{
+  micButton.textContent="🎙";
+  if(!busy) statusText.textContent="SYSTEM ONLINE · BEREIT";
+ };
+
+ micButton.addEventListener("click",()=>{
+  if(busy) return;
+  try{
+   speechSynthesis.cancel();
+   recognition.start();
+  }catch(error){
+   micStatus.textContent="Mikrofon wird bereits verwendet.";
+  }
+ });
+}else{
+ micButton.disabled=true;
+ micStatus.textContent="Spracheingabe wird von diesem Browser nicht unterstützt. Bitte Chrome verwenden.";
 }
 
-micButton.onclick = () => {
- if (!recognition) {
-  addMessage("Die Spracheingabe wird von diesem Browser leider nicht unterstützt.", "jarvis");
-  return;
- }
-
- try {
-  micButton.textContent = "🎙 Höre zu...";
-  recognition.start();
- } catch(error) {
-  micButton.textContent = "🎙 Mikrofon";
- }
-};
 </script>
 </body>
 </html>
