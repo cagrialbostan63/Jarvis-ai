@@ -1,414 +1,252 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08090b">
-<title>J.A.R.V.I.S. AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a0d">
+<title>JARVIS AI</title>
 
 <style>
-:root {
-  --gold: #d8b66b;
-  --gold2: #8d6b2e;
-  --muted: #a9a39a;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080a0d;color:#eee;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ min-height:100vh;display:flex;flex-direction:column;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: radial-gradient(ellipse at 50% 32%, #242017 0, #0b0c0e 42%, #050607 100%);
-  color: #f4efe4;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  min-height: 100vh;
+header{text-align:center;padding:24px 12px 8px}
+h1{color:#d9a441;letter-spacing:7px;margin:8px 0}
+.status{color:#a7a7a7;font-size:12px;letter-spacing:2px}
+.reactor{
+ width:145px;height:145px;border:3px solid #d6a13d;
+ border-radius:50%;margin:24px auto;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 18px #bd842b, inset 0 0 20px #bd842b;
+ animation:pulse 3s infinite;
 }
-
-main {
-  max-width: 560px;
-  margin: auto;
-  padding: calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 24px);
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
+.core{
+ width:65px;height:65px;border-radius:50%;
+ background:radial-gradient(circle,#fff4c4,#d99b32,#6c4310);
+ box-shadow:0 0 28px #e6a52e;
 }
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #6f592d55;
-  padding-bottom: 16px;
+@keyframes pulse{
+ 50%{box-shadow:0 0 35px #e1a735,inset 0 0 28px #bd842b}
 }
-
-.brand {
-  letter-spacing: .28em;
-  color: var(--gold);
-  font-size: 14px;
-  font-weight: 650;
+main{
+ width:100%;max-width:720px;margin:auto;padding:12px;
+ flex:1;display:flex;flex-direction:column;
 }
-
-.status {
-  font-size: 10px;
-  letter-spacing: .16em;
-  color: #b8a77e;
+#chat{
+ flex:1;min-height:220px;max-height:48vh;
+ overflow-y:auto;padding:10px;
 }
-
-.dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #c9a85d;
-  margin-right: 7px;
-  box-shadow: 0 0 9px #d8b66b;
+.msg{
+ padding:13px 15px;margin:10px 0;border-radius:13px;
+ line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;
 }
-
-.hero {
-  text-align: center;
-  padding: 35px 0 22px;
+.user{background:#242424;border:1px solid #555;margin-left:35px}
+.jarvis{background:#17140e;border:1px solid #9b702a;margin-right:20px}
+.controls{display:flex;gap:9px;margin:10px 0}
+input{
+ flex:1;min-width:0;background:#17191d;color:white;
+ border:1px solid #9d742f;border-radius:12px;
+ padding:15px;font-size:16px;outline:none;
 }
-
-.eyebrow {
-  font-size: 10px;
-  letter-spacing: .3em;
-  color: #a38b5b;
+button{
+ background:#b9852d;color:#080808;border:0;
+ border-radius:12px;padding:13px 16px;
+ font-weight:bold;font-size:15px;cursor:pointer;
 }
-
-.reactor {
-  width: 218px;
-  height: 218px;
-  margin: 18px auto 23px;
-  position: relative;
-  display: grid;
-  place-items: center;
-}
-
-.reactor:before,
-.reactor:after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  inset: 0;
-  border: 1px solid #b9924d88;
-  box-shadow: 0 0 24px #c59c4b20, inset 0 0 24px #c59c4b12;
-}
-
-.reactor:after {
-  inset: 13px;
-  border: 1px dashed #d8b66b88;
-  animation: spin 24s linear infinite;
-}
-
-.core {
-  width: 132px;
-  height: 132px;
-  border-radius: 50%;
-  border: 1px solid #e4c47d;
-  background: radial-gradient(circle, #f0d99b 0, #b38a3e 9%, #44351d 28%, #111214 68%);
-  box-shadow: 0 0 18px #d5ad5c88, 0 0 55px #b58b3b44, inset 0 0 25px #e5c57955;
-  display: grid;
-  place-items: center;
-}
-
-.core span {
-  font-size: 12px;
-  letter-spacing: .25em;
-  color: #f5e5bb;
-  text-shadow: 0 0 8px #f4d28a;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-h1 {
-  font-size: 27px;
-  font-weight: 400;
-  letter-spacing: .04em;
-  margin: 0 0 8px;
-}
-
-h1 em {
-  font-style: normal;
-  color: var(--gold);
-}
-
-.sub {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.55;
-}
-
-.panel {
-  border: 1px solid #80663866;
-  background: linear-gradient(145deg, #191713cc, #0c0d0fcc);
-  border-radius: 18px;
-  padding: 15px;
-  margin-top: 12px;
-  box-shadow: 0 12px 35px #0005;
-}
-
-.log {
-  height: 190px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.msg {
-  font-size: 13px;
-  line-height: 1.5;
-  color: #e8e0d1;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.msg b {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: .12em;
-  display: block;
-  margin-bottom: 3px;
-}
-
-.controls {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.mic {
-  width: 58px;
-  flex: 0 0 58px;
-  border: 1px solid #d5b66e;
-  border-radius: 14px;
-  background: linear-gradient(145deg, #b38b42, #6d5123);
-  color: #090909;
-  font-size: 23px;
-}
-
-input {
-  min-width: 0;
-  flex: 1;
-  background: #08090b;
-  border: 1px solid #5f4c2b;
-  border-radius: 14px;
-  color: #fff;
-  padding: 0 13px;
-  font-size: 14px;
-  outline: none;
-}
-
-button {
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: wait;
-}
-
-.send {
-  border: 1px solid #9c7a3d;
-  border-radius: 14px;
-  background: #17140f;
-  color: #e9cf91;
-  padding: 0 16px;
-}
-
-.note {
-  font-size: 10px;
-  color: #8f897e;
-  text-align: center;
-  line-height: 1.5;
-  margin: 16px 8px 0;
-}
-
-@media(max-height:760px) {
-  .hero { padding: 20px 0 10px; }
-  .reactor { width: 170px; height: 170px; }
-  .core { width: 105px; height: 105px; }
-  .log { height: 140px; }
-}
+button:disabled{opacity:.5}
+.secondary{background:#24272b;color:#e5b34d;border:1px solid #8e682c}
+.footer{text-align:center;color:#777;font-size:11px;padding:12px}
 </style>
 </head>
 
 <body>
-<main>
-
 <header>
-  <div class="brand">J.A.R.V.I.S.</div>
-  <div class="status"><span class="dot"></span>SYSTEM ONLINE</div>
+ <div class="status">PERSONAL AI SYSTEM</div>
+ <h1>J.A.R.V.I.S.</h1>
+ <div class="status" id="status">SYSTEM ONLINE</div>
+ <div class="reactor"><div class="core"></div></div>
 </header>
 
-<section class="hero">
-  <div class="eyebrow">PERSONAL ARTIFICIAL INTELLIGENCE</div>
-
-  <div class="reactor">
-    <div class="core"><span>J.A.R.V.I.S.</span></div>
+<main>
+ <div id="chat">
+  <div class="msg jarvis">
+   Guten Tag, Sir. Alle Systeme sind online und einsatzbereit.
+   Wie kann ich Ihnen behilflich sein?
   </div>
+ </div>
 
-  <h1>Guten Tag, <em>Sir.</em></h1>
-  <div class="sub">
-    Alle Systeme sind bereit.<br>
-    Wie kann ich Ihnen behilflich sein?
-  </div>
-</section>
+ <div class="controls">
+  <input id="message" placeholder="Nachricht an JARVIS..." autocomplete="off">
+  <button id="send">Senden</button>
+ </div>
 
-<section class="panel">
-  <div class="log" id="log" aria-live="polite">
-    <div class="msg">
-      <b>JARVIS</b>
-      Guten Tag, Sir. Ich bin bereit für Ihren Befehl.
-    </div>
-  </div>
-
-  <div class="controls">
-    <button class="mic" id="mic" aria-label="Spracheingabe">🎙</button>
-    <input id="entry" placeholder="Sprechen oder Nachricht eingeben..." autocomplete="off">
-    <button class="send" id="send">Senden</button>
-  </div>
-</section>
-
-<p class="note">
-  J.A.R.V.I.S. PERSONAL AI SYSTEM<br>
-  KI-Verbindung über Cloudflare und Gemini
-</p>
-
+ <div class="controls">
+  <button class="secondary" id="mic">🎙 Mikrofon</button>
+  <button class="secondary" id="voice">🔊 Stimme: AN</button>
+ </div>
 </main>
+
+<div class="footer">JARVIS AI · SECURE CONNECTION</div>
 
 <script>
 const API_URL = "https://jarvis-brain.cagrialbostan63.workers.dev";
 
-const log = document.getElementById("log");
-const entry = document.getElementById("entry");
+const chat = document.getElementById("chat");
+const input = document.getElementById("message");
 const sendButton = document.getElementById("send");
 const micButton = document.getElementById("mic");
+const voiceButton = document.getElementById("voice");
+const statusText = document.getElementById("status");
 
-function add(who, text) {
-  const d = document.createElement("div");
-  d.className = "msg";
+let voiceEnabled = true;
+let selectedVoice = null;
+let recognition = null;
 
-  const b = document.createElement("b");
-  b.textContent = who;
+function addMessage(text, type) {
+ const div = document.createElement("div");
+ div.className = "msg " + type;
+ div.textContent = text;
+ chat.appendChild(div);
+ chat.scrollTop = chat.scrollHeight;
+}
 
-  const t = document.createElement("span");
-  t.textContent = text;
+function chooseGermanVoice() {
+ const voices = window.speechSynthesis?.getVoices() || [];
+ const german = voices.filter(v => v.lang.toLowerCase().startsWith("de"));
 
-  d.append(b, t);
-  log.append(d);
-  log.scrollTop = log.scrollHeight;
+ if (!german.length) return null;
+
+ // Bevorzuge eine verfügbare deutsche Männerstimme.
+ const male = german.find(v =>
+  /male|markus|stefan|hans|daniel|thomas|martin/i.test(v.name)
+ );
+
+ return male || german.find(v => v.default) || german[0];
 }
 
 function speak(text) {
-  if (!("speechSynthesis" in window)) return;
+ if (!voiceEnabled || !("speechSynthesis" in window)) return;
 
+ window.speechSynthesis.cancel();
+
+ const cleanText = text
+  .replace(/[*#`_]/g, "")
+  .replace(/https?:\/\/\S+/g, "Link");
+
+ const utterance = new SpeechSynthesisUtterance(cleanText);
+ utterance.lang = "de-DE";
+ utterance.rate = 1.13;
+ utterance.pitch = 0.94;
+ utterance.volume = 1;
+
+ selectedVoice = chooseGermanVoice();
+ if (selectedVoice) utterance.voice = selectedVoice;
+
+ window.speechSynthesis.speak(utterance);
+}
+
+if ("speechSynthesis" in window) {
+ window.speechSynthesis.onvoiceschanged = () => {
+  selectedVoice = chooseGermanVoice();
+ };
+}
+
+voiceButton.onclick = () => {
+ voiceEnabled = !voiceEnabled;
+ voiceButton.textContent = voiceEnabled
+  ? "🔊 Stimme: AN"
+  : "🔇 Stimme: AUS";
+
+ if (!voiceEnabled && "speechSynthesis" in window) {
   window.speechSynthesis.cancel();
+ }
+};
 
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "de-DE";
-  utterance.rate = 1;
-  utterance.pitch = 0.9;
+async function sendMessage() {
+ const message = input.value.trim();
+ if (!message || sendButton.disabled) return;
 
-  window.speechSynthesis.speak(utterance);
-}
+ addMessage(message, "user");
+ input.value = "";
+ sendButton.disabled = true;
+ statusText.textContent = "JARVIS DENKT...";
 
-async function reply(message) {
-  sendButton.disabled = true;
+ try {
+  const response = await fetch(API_URL, {
+   method: "POST",
+   headers: {"Content-Type":"application/json"},
+   body: JSON.stringify({message})
+  });
 
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: message,
-        history: []
-      })
-    });
+  const data = await response.json();
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Serverfehler " + response.status);
-    }
-
-    const answer =
-      data.reply ||
-      data.response ||
-      data.text ||
-      data.message;
-
-    if (!answer || typeof answer !== "string") {
-      throw new Error("Keine gültige KI-Antwort erhalten.");
-    }
-
-    add("JARVIS", answer);
-    speak(answer);
-
-  } catch (error) {
-    add("JARVIS", "Entschuldigung, Sir. " + error.message);
-  } finally {
-    sendButton.disabled = false;
+  if (!response.ok) {
+   throw new Error(data.error || "Verbindung fehlgeschlagen");
   }
+
+  const answer = data.reply || data.response || data.text || data.message;
+
+  if (!answer) throw new Error("Keine Antwort erhalten.");
+
+  addMessage(answer, "jarvis");
+  speak(answer);
+  statusText.textContent = "SYSTEM ONLINE";
+
+ } catch(error) {
+  addMessage("Verbindungsfehler: " + error.message, "jarvis");
+  statusText.textContent = "VERBINDUNG PRÜFEN";
+ } finally {
+  sendButton.disabled = false;
+  input.focus();
+ }
 }
 
-function send() {
-  const message = entry.value.trim();
+sendButton.onclick = sendMessage;
 
-  if (!message || sendButton.disabled) return;
-
-  add("SIE", message);
-  entry.value = "";
-
-  reply(message);
-}
-
-sendButton.addEventListener("click", send);
-
-entry.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    send();
-  }
+input.addEventListener("keydown", event => {
+ if (event.key === "Enter") sendMessage();
 });
 
+// Spracheingabe
 const SpeechRecognition =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
+ window.SpeechRecognition || window.webkitSpeechRecognition;
 
 if (SpeechRecognition) {
-  const recognition = new SpeechRecognition();
+ recognition = new SpeechRecognition();
+ recognition.lang = "de-DE";
+ recognition.continuous = false;
+ recognition.interimResults = false;
 
-  recognition.lang = "de-DE";
-  recognition.interimResults = false;
-  recognition.continuous = false;
+ recognition.onresult = event => {
+  input.value = event.results[0][0].transcript;
+  sendMessage();
+ };
 
-  micButton.addEventListener("click", function() {
-    try {
-      recognition.start();
-    } catch (error) {
-      add("JARVIS", "Die Spracheingabe ist bereits aktiv.");
-    }
-  });
+ recognition.onerror = () => {
+  statusText.textContent = "MIKROFON NICHT VERFÜGBAR";
+ };
 
-  recognition.onresult = function(event) {
-    entry.value = event.results[0][0].transcript;
-    send();
-  };
-
-  recognition.onerror = function() {
-    add("JARVIS", "Die Spracheingabe konnte nicht gestartet werden, Sir.");
-  };
-
-} else {
-  micButton.addEventListener("click", function() {
-    add("JARVIS", "Die Spracheingabe wird von diesem Browser nicht unterstützt.");
-  });
+ recognition.onend = () => {
+  micButton.textContent = "🎙 Mikrofon";
+ };
 }
-</script>
 
+micButton.onclick = () => {
+ if (!recognition) {
+  addMessage("Die Spracheingabe wird von diesem Browser leider nicht unterstützt.", "jarvis");
+  return;
+ }
+
+ try {
+  micButton.textContent = "🎙 Höre zu...";
+  recognition.start();
+ } catch(error) {
+  micButton.textContent = "🎙 Mikrofon";
+ }
+};
+</script>
 </body>
 </html>
